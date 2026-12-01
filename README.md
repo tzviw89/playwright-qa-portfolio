@@ -71,7 +71,7 @@ Request-only project against the public Practice Software Testing catalog. Specs
 
 ### [DemoQA](https://demoqa.com/)
 
-Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, and Accordian. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, or the accordian headings.
+Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, Accordian, and Tabs. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, the accordian headings, or the tab headings.
 
 | Spec | What it checks |
 | --- | --- |
@@ -84,6 +84,9 @@ Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Me
 | `tests/demoqa/select-menu.spec.ts` | a grouped option replaced by a root option, a title, the old-style color, several colors with one removed, and the standard multi-select |
 | `tests/demoqa/date-picker.spec.ts` | the open calendar matches the field; a chosen month, year, and day; previous and next month; a typed leap day kept and an impossible day rejected; a date and time from the time list |
 | `tests/demoqa/accordian.spec.ts` | the first section starts open; opening another section closes the one that was open; clicking the open section collapses it |
+| `tests/demoqa/tabs.spec.ts` | What starts selected; Origin and Use each show their text; More is disabled |
+
+Tool tips, the progress bar, and the slider are still open.
 
 ### [UI Testing Playground](http://uitestingplayground.com/)
 
