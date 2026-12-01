@@ -7,6 +7,7 @@ import { DatePickerPage } from './date-picker.page';
 import { PracticeFormPage } from './practice-form.page';
 import { RadioButtonPage } from './radio-button.page';
 import { SelectMenuPage } from './select-menu.page';
+import { TabsPage } from './tabs.page';
 import { TextBoxPage } from './text-box.page';
 import { WebTablesPage } from './web-tables.page';
 
@@ -18,6 +19,7 @@ type DemoQaFixtures = {
   practiceForm: PracticeFormPage;
   radioButton: RadioButtonPage;
   selectMenu: SelectMenuPage;
+  tabs: TabsPage;
   textBox: TextBoxPage;
   webTables: WebTablesPage;
 };
@@ -25,7 +27,7 @@ type DemoQaFixtures = {
 /**
  * Every DemoQA page gets ad traffic aborted on the context so overlays
  * never cover Submit, radio labels, table actions, the button row, the check box tree,
- * the select menus, the date pickers, or the accordian headings.
+ * the select menus, the date pickers, the accordian headings, or the tab headings.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -73,6 +75,12 @@ export const test = base.extend<DemoQaFixtures>({
     const selectMenu = new SelectMenuPage(page);
     await selectMenu.open();
     await use(selectMenu);
+  },
+
+  tabs: async ({ page }, use) => {
+    const tabs = new TabsPage(page);
+    await tabs.open();
+    await use(tabs);
   },
 
   textBox: async ({ page }, use) => {
