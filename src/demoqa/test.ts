@@ -9,6 +9,7 @@ import { RadioButtonPage } from './radio-button.page';
 import { SelectMenuPage } from './select-menu.page';
 import { TabsPage } from './tabs.page';
 import { TextBoxPage } from './text-box.page';
+import { ToolTipsPage } from './tool-tips.page';
 import { WebTablesPage } from './web-tables.page';
 
 type DemoQaFixtures = {
@@ -21,13 +22,15 @@ type DemoQaFixtures = {
   selectMenu: SelectMenuPage;
   tabs: TabsPage;
   textBox: TextBoxPage;
+  toolTips: ToolTipsPage;
   webTables: WebTablesPage;
 };
 
 /**
  * Every DemoQA page gets ad traffic aborted on the context so overlays
  * never cover Submit, radio labels, table actions, the button row, the check box tree,
- * the select menus, the date pickers, the accordian headings, or the tab headings.
+ * the select menus, the date pickers, the accordian headings, the tab headings,
+ * or the tool tip targets.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -87,6 +90,12 @@ export const test = base.extend<DemoQaFixtures>({
     const textBox = new TextBoxPage(page);
     await textBox.open();
     await use(textBox);
+  },
+
+  toolTips: async ({ page }, use) => {
+    const toolTips = new ToolTipsPage(page);
+    await toolTips.open();
+    await use(toolTips);
   },
 
   webTables: async ({ page }, use) => {
