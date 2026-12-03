@@ -5,8 +5,10 @@ import { ButtonsPage } from './buttons.page';
 import { CheckboxPage } from './checkbox.page';
 import { DatePickerPage } from './date-picker.page';
 import { PracticeFormPage } from './practice-form.page';
+import { ProgressBarPage } from './progress-bar.page';
 import { RadioButtonPage } from './radio-button.page';
 import { SelectMenuPage } from './select-menu.page';
+import { SliderPage } from './slider.page';
 import { TabsPage } from './tabs.page';
 import { TextBoxPage } from './text-box.page';
 import { ToolTipsPage } from './tool-tips.page';
@@ -18,8 +20,10 @@ type DemoQaFixtures = {
   checkbox: CheckboxPage;
   datePicker: DatePickerPage;
   practiceForm: PracticeFormPage;
+  progressBar: ProgressBarPage;
   radioButton: RadioButtonPage;
   selectMenu: SelectMenuPage;
+  slider: SliderPage;
   tabs: TabsPage;
   textBox: TextBoxPage;
   toolTips: ToolTipsPage;
@@ -30,7 +34,7 @@ type DemoQaFixtures = {
  * Every DemoQA page gets ad traffic aborted on the context so overlays
  * never cover Submit, radio labels, table actions, the button row, the check box tree,
  * the select menus, the date pickers, the accordian headings, the tab headings,
- * or the tool tip targets.
+ * the tool tip targets, the slider, or the progress bar.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -68,6 +72,12 @@ export const test = base.extend<DemoQaFixtures>({
     await use(practiceForm);
   },
 
+  progressBar: async ({ page }, use) => {
+    const progressBar = new ProgressBarPage(page);
+    await progressBar.open();
+    await use(progressBar);
+  },
+
   radioButton: async ({ page }, use) => {
     const radioButton = new RadioButtonPage(page);
     await radioButton.open();
@@ -78,6 +88,12 @@ export const test = base.extend<DemoQaFixtures>({
     const selectMenu = new SelectMenuPage(page);
     await selectMenu.open();
     await use(selectMenu);
+  },
+
+  slider: async ({ page }, use) => {
+    const slider = new SliderPage(page);
+    await slider.open();
+    await use(slider);
   },
 
   tabs: async ({ page }, use) => {
