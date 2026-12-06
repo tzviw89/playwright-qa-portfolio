@@ -1,6 +1,7 @@
 import { test as base, expect } from '@playwright/test';
 import { AccordianPage } from './accordian.page';
 import { blockDemoQaAds } from './ads';
+import { AutoCompletePage } from './auto-complete.page';
 import { ButtonsPage } from './buttons.page';
 import { CheckboxPage } from './checkbox.page';
 import { DatePickerPage } from './date-picker.page';
@@ -16,6 +17,7 @@ import { WebTablesPage } from './web-tables.page';
 
 type DemoQaFixtures = {
   accordian: AccordianPage;
+  autoComplete: AutoCompletePage;
   buttons: ButtonsPage;
   checkbox: CheckboxPage;
   datePicker: DatePickerPage;
@@ -34,7 +36,7 @@ type DemoQaFixtures = {
  * Every DemoQA page gets ad traffic aborted on the context so overlays
  * never cover Submit, radio labels, table actions, the button row, the check box tree,
  * the select menus, the date pickers, the accordian headings, the tab headings,
- * the tool tip targets, the slider, or the progress bar.
+ * the tool tip targets, the slider, the progress bar, or the auto complete fields.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -46,6 +48,12 @@ export const test = base.extend<DemoQaFixtures>({
     const accordian = new AccordianPage(page);
     await accordian.open();
     await use(accordian);
+  },
+
+  autoComplete: async ({ page }, use) => {
+    const autoComplete = new AutoCompletePage(page);
+    await autoComplete.open();
+    await use(autoComplete);
   },
 
   buttons: async ({ page }, use) => {
