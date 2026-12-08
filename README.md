@@ -71,7 +71,7 @@ Request-only project against the public Practice Software Testing catalog. Specs
 
 ### [DemoQA](https://demoqa.com/)
 
-Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, Accordian, Tabs, Tool Tips, Slider, Progress Bar, and Auto Complete. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, the accordian headings, the tab headings, the tool tip targets, the slider, the progress bar, or the auto complete fields.
+Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, Accordian, Tabs, Tool Tips, Slider, Progress Bar, Auto Complete, and Sortable. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, the accordian headings, the tab headings, the tool tip targets, the slider, the progress bar, the auto complete fields, or the sortable list and grid.
 
 | Spec | What it checks |
 | --- | --- |
@@ -89,6 +89,7 @@ Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Me
 | `tests/demoqa/slider.spec.ts` | the slider and value box start at 25; setting the slider and the keyboard both update the box |
 | `tests/demoqa/progress-bar.spec.ts` | starts at 0% with Start and no Reset; Stop pauses it below 100; it runs to 100% with Reset, and Reset returns it to 0% |
 | `tests/demoqa/auto-complete.spec.ts` | a typed fragment lists the matching colors; chosen colors stay as chips and leave the list, and one can be removed; an unknown string adds nothing; the single color is replaced |
+| `tests/demoqa/sortable.spec.ts` | the list starts in order and an item moves down and up; the grid starts in order, one item moves across the row, and a lower item moves up |
 
 ### [UI Testing Playground](http://uitestingplayground.com/)
 

@@ -10,6 +10,7 @@ import { ProgressBarPage } from './progress-bar.page';
 import { RadioButtonPage } from './radio-button.page';
 import { SelectMenuPage } from './select-menu.page';
 import { SliderPage } from './slider.page';
+import { SortablePage } from './sortable.page';
 import { TabsPage } from './tabs.page';
 import { TextBoxPage } from './text-box.page';
 import { ToolTipsPage } from './tool-tips.page';
@@ -26,6 +27,7 @@ type DemoQaFixtures = {
   radioButton: RadioButtonPage;
   selectMenu: SelectMenuPage;
   slider: SliderPage;
+  sortable: SortablePage;
   tabs: TabsPage;
   textBox: TextBoxPage;
   toolTips: ToolTipsPage;
@@ -36,7 +38,8 @@ type DemoQaFixtures = {
  * Every DemoQA page gets ad traffic aborted on the context so overlays
  * never cover Submit, radio labels, table actions, the button row, the check box tree,
  * the select menus, the date pickers, the accordian headings, the tab headings,
- * the tool tip targets, the slider, the progress bar, or the auto complete fields.
+ * the tool tip targets, the slider, the progress bar, the auto complete fields,
+ * or the sortable list and grid.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -102,6 +105,12 @@ export const test = base.extend<DemoQaFixtures>({
     const slider = new SliderPage(page);
     await slider.open();
     await use(slider);
+  },
+
+  sortable: async ({ page }, use) => {
+    const sortable = new SortablePage(page);
+    await sortable.open();
+    await use(sortable);
   },
 
   tabs: async ({ page }, use) => {
