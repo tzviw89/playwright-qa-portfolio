@@ -9,6 +9,7 @@ import { PracticeFormPage } from './practice-form.page';
 import { ProgressBarPage } from './progress-bar.page';
 import { RadioButtonPage } from './radio-button.page';
 import { SelectMenuPage } from './select-menu.page';
+import { SelectablePage } from './selectable.page';
 import { SliderPage } from './slider.page';
 import { SortablePage } from './sortable.page';
 import { TabsPage } from './tabs.page';
@@ -26,6 +27,7 @@ type DemoQaFixtures = {
   progressBar: ProgressBarPage;
   radioButton: RadioButtonPage;
   selectMenu: SelectMenuPage;
+  selectable: SelectablePage;
   slider: SliderPage;
   sortable: SortablePage;
   tabs: TabsPage;
@@ -39,7 +41,7 @@ type DemoQaFixtures = {
  * never cover Submit, radio labels, table actions, the button row, the check box tree,
  * the select menus, the date pickers, the accordian headings, the tab headings,
  * the tool tip targets, the slider, the progress bar, the auto complete fields,
- * or the sortable list and grid.
+ * the sortable list and grid, or the selectable list and grid.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -99,6 +101,12 @@ export const test = base.extend<DemoQaFixtures>({
     const selectMenu = new SelectMenuPage(page);
     await selectMenu.open();
     await use(selectMenu);
+  },
+
+  selectable: async ({ page }, use) => {
+    const selectable = new SelectablePage(page);
+    await selectable.open();
+    await use(selectable);
   },
 
   slider: async ({ page }, use) => {
