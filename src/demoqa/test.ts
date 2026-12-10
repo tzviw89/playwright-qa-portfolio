@@ -5,6 +5,7 @@ import { AutoCompletePage } from './auto-complete.page';
 import { ButtonsPage } from './buttons.page';
 import { CheckboxPage } from './checkbox.page';
 import { DatePickerPage } from './date-picker.page';
+import { DroppablePage } from './droppable.page';
 import { PracticeFormPage } from './practice-form.page';
 import { ProgressBarPage } from './progress-bar.page';
 import { RadioButtonPage } from './radio-button.page';
@@ -23,6 +24,7 @@ type DemoQaFixtures = {
   buttons: ButtonsPage;
   checkbox: CheckboxPage;
   datePicker: DatePickerPage;
+  droppable: DroppablePage;
   practiceForm: PracticeFormPage;
   progressBar: ProgressBarPage;
   radioButton: RadioButtonPage;
@@ -41,7 +43,7 @@ type DemoQaFixtures = {
  * never cover Submit, radio labels, table actions, the button row, the check box tree,
  * the select menus, the date pickers, the accordian headings, the tab headings,
  * the tool tip targets, the slider, the progress bar, the auto complete fields,
- * the sortable list and grid, or the selectable list and grid.
+ * the sortable list and grid, the selectable list and grid, or the droppable boxes.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -77,6 +79,12 @@ export const test = base.extend<DemoQaFixtures>({
     const datePicker = new DatePickerPage(page);
     await datePicker.open();
     await use(datePicker);
+  },
+
+  droppable: async ({ page }, use) => {
+    const droppable = new DroppablePage(page);
+    await droppable.open();
+    await use(droppable);
   },
 
   practiceForm: async ({ page }, use) => {
