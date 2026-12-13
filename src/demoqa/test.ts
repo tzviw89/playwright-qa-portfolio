@@ -9,6 +9,7 @@ import { DroppablePage } from './droppable.page';
 import { PracticeFormPage } from './practice-form.page';
 import { ProgressBarPage } from './progress-bar.page';
 import { RadioButtonPage } from './radio-button.page';
+import { ResizablePage } from './resizable.page';
 import { SelectMenuPage } from './select-menu.page';
 import { SelectablePage } from './selectable.page';
 import { SliderPage } from './slider.page';
@@ -28,6 +29,7 @@ type DemoQaFixtures = {
   practiceForm: PracticeFormPage;
   progressBar: ProgressBarPage;
   radioButton: RadioButtonPage;
+  resizable: ResizablePage;
   selectMenu: SelectMenuPage;
   selectable: SelectablePage;
   slider: SliderPage;
@@ -43,7 +45,8 @@ type DemoQaFixtures = {
  * never cover Submit, radio labels, table actions, the button row, the check box tree,
  * the select menus, the date pickers, the accordian headings, the tab headings,
  * the tool tip targets, the slider, the progress bar, the auto complete fields,
- * the sortable list and grid, the selectable list and grid, or the droppable boxes.
+ * the sortable list and grid, the selectable list and grid, the droppable boxes,
+ * or the resizable handles.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -103,6 +106,12 @@ export const test = base.extend<DemoQaFixtures>({
     const radioButton = new RadioButtonPage(page);
     await radioButton.open();
     await use(radioButton);
+  },
+
+  resizable: async ({ page }, use) => {
+    const resizable = new ResizablePage(page);
+    await resizable.open();
+    await use(resizable);
   },
 
   selectMenu: async ({ page }, use) => {
