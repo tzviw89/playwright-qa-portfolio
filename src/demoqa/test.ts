@@ -5,6 +5,7 @@ import { AutoCompletePage } from './auto-complete.page';
 import { ButtonsPage } from './buttons.page';
 import { CheckboxPage } from './checkbox.page';
 import { DatePickerPage } from './date-picker.page';
+import { DragabblePage } from './dragabble.page';
 import { DroppablePage } from './droppable.page';
 import { PracticeFormPage } from './practice-form.page';
 import { ProgressBarPage } from './progress-bar.page';
@@ -25,6 +26,7 @@ type DemoQaFixtures = {
   buttons: ButtonsPage;
   checkbox: CheckboxPage;
   datePicker: DatePickerPage;
+  dragabble: DragabblePage;
   droppable: DroppablePage;
   practiceForm: PracticeFormPage;
   progressBar: ProgressBarPage;
@@ -46,7 +48,7 @@ type DemoQaFixtures = {
  * the select menus, the date pickers, the accordian headings, the tab headings,
  * the tool tip targets, the slider, the progress bar, the auto complete fields,
  * the sortable list and grid, the selectable list and grid, the droppable boxes,
- * or the resizable handles.
+ * the resizable handles, or the dragabble boxes.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -82,6 +84,12 @@ export const test = base.extend<DemoQaFixtures>({
     const datePicker = new DatePickerPage(page);
     await datePicker.open();
     await use(datePicker);
+  },
+
+  dragabble: async ({ page }, use) => {
+    const dragabble = new DragabblePage(page);
+    await dragabble.open();
+    await use(dragabble);
   },
 
   droppable: async ({ page }, use) => {
