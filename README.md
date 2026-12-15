@@ -71,7 +71,7 @@ Request-only project against the public Practice Software Testing catalog. Specs
 
 ### [DemoQA](https://demoqa.com/)
 
-Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, Accordian, Tabs, Tool Tips, Slider, Progress Bar, Auto Complete, Sortable, Selectable, Droppable, Resizable, and Dragabble. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, the accordian headings, the tab headings, the tool tip targets, the slider, the progress bar, the auto complete fields, the sortable list and grid, the selectable list and grid, the droppable boxes, the resizable handles, or the dragabble boxes.
+Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, Accordian, Tabs, Tool Tips, Slider, Progress Bar, Auto Complete, Sortable, Selectable, Droppable, Resizable, Dragabble, and Menu. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, the accordian headings, the tab headings, the tool tip targets, the slider, the progress bar, the auto complete fields, the sortable list and grid, the selectable list and grid, the droppable boxes, the resizable handles, the dragabble boxes, or the menu items.
 
 | Spec | What it checks |
 | --- | --- |
@@ -94,6 +94,7 @@ Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Me
 | `tests/demoqa/droppable.spec.ts` | Simple starts as Drop Here and a drop turns the target into Dropped!; on Accept, Not Acceptable leaves Drop here and Acceptable turns the target into Dropped! |
 | `tests/demoqa/resizable.spec.ts` | both boxes start at 200x200; the upper box grows, then stops at 500x300 and at 150x150; the lower box grows past 500x300 and shrinks below 150x150 |
 | `tests/demoqa/dragabble.spec.ts` | Drag me follows the pointer on both axes; Only X stays on its row and Only Y stays in its column; the contained box stops at the container edges |
+| `tests/demoqa/menu.spec.ts` | the top items are shown and both nested lists are hidden; Main Item 2 shows Sub Item, Sub Item, and SUB SUB LIST while the inner list stays hidden; SUB SUB LIST shows Sub Sub Item 1 and 2; leaving the item hides both lists |
 
 ### [UI Testing Playground](http://uitestingplayground.com/)
 
