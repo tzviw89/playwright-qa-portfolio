@@ -8,6 +8,7 @@ import { DatePickerPage } from './date-picker.page';
 import { DragabblePage } from './dragabble.page';
 import { DroppablePage } from './droppable.page';
 import { MenuPage } from './menu.page';
+import { ModalDialogsPage } from './modal-dialogs.page';
 import { PracticeFormPage } from './practice-form.page';
 import { ProgressBarPage } from './progress-bar.page';
 import { RadioButtonPage } from './radio-button.page';
@@ -30,6 +31,7 @@ type DemoQaFixtures = {
   dragabble: DragabblePage;
   droppable: DroppablePage;
   menu: MenuPage;
+  modalDialogs: ModalDialogsPage;
   practiceForm: PracticeFormPage;
   progressBar: ProgressBarPage;
   radioButton: RadioButtonPage;
@@ -50,7 +52,7 @@ type DemoQaFixtures = {
  * the select menus, the date pickers, the accordian headings, the tab headings,
  * the tool tip targets, the slider, the progress bar, the auto complete fields,
  * the sortable list and grid, the selectable list and grid, the droppable boxes,
- * the resizable handles, the dragabble boxes, or the menu items.
+ * the resizable handles, the dragabble boxes, the menu items, or the modal buttons.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -104,6 +106,12 @@ export const test = base.extend<DemoQaFixtures>({
     const menu = new MenuPage(page);
     await menu.open();
     await use(menu);
+  },
+
+  modalDialogs: async ({ page }, use) => {
+    const modalDialogs = new ModalDialogsPage(page);
+    await modalDialogs.open();
+    await use(modalDialogs);
   },
 
   practiceForm: async ({ page }, use) => {
