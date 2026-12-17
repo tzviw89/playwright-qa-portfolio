@@ -2,7 +2,7 @@ import { catalog, users } from '../../src/saucedemo/catalog';
 import { InventoryPage } from '../../src/saucedemo/inventory.page';
 import { expect, test } from '../../src/saucedemo/test';
 
-test.describe('login', () => {
+test.describe('login', { tag: '@mobile' }, () => {
   test('standard user reaches the inventory', { tag: '@smoke' }, async ({ loginPage, page }) => {
     await loginPage.signIn(users.standard.username, users.standard.password);
 

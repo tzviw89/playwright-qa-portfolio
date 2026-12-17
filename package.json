@@ -17,6 +17,7 @@
     "test:demoqa": "playwright test --project=demoqa",
     "test:uitestingplayground": "playwright test --project=uitestingplayground",
     "test:smoke": "playwright test --grep @smoke",
+    "test:mobile": "playwright test --project=mobile-iphone-saucedemo --project=mobile-pixel-saucedemo --project=mobile-iphone-the-internet --project=mobile-pixel-the-internet",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
     "triage": "node triage/src/cli.ts",

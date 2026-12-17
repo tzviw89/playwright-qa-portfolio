@@ -2,7 +2,7 @@ import { catalog, products, type Product } from '../../src/saucedemo/catalog';
 import { LoginPage } from '../../src/saucedemo/login.page';
 import { expect, test } from '../../src/saucedemo/test';
 
-test.describe('inventory', () => {
+test.describe('inventory', { tag: '@mobile' }, () => {
   test('opens sorted by name, A to Z', async ({ shop }) => {
     const expected = byName(catalog);
 

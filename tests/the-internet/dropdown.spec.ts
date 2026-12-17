@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { DropdownPage } from '../../src/the-internet/dropdown.page';
 
-test.describe('dropdown', () => {
+test.describe('dropdown', { tag: '@mobile' }, () => {
   test('selects an option', async ({ page }) => {
     const dropdown = new DropdownPage(page);
     await dropdown.open();
