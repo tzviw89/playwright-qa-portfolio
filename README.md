@@ -2,7 +2,7 @@
 
 [![Playwright](https://github.com/tzviw89/playwright-qa-portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/tzviw89/playwright-qa-portfolio/actions/workflows/playwright.yml)
 
-Playwright Test suites against public practice sites — four UI projects and three API projects. The structure is the part worth reading: one Playwright project per site, page objects (or a thin request client) next to the screens they wrap, and fixtures only where shared setup would otherwise repeat.
+Playwright Test suites against public practice sites — four desktop UI projects, three API projects, and Chromium phone emulation for tests tagged `@mobile`. The structure is the part worth reading: one Playwright project per site, page objects (or a thin request client) next to the screens they wrap, and fixtures only where shared setup would otherwise repeat.
 
 Nothing here targets a private or employer application. The accounts below are the ones the sandboxes publish themselves.
 
@@ -116,8 +116,27 @@ Locator and synchronization exercises. The client-delay label is inserted after 
 - **Page objects hold locators and actions; assertions stay in specs.** UI suites follow that split. Restful Booker, Petstore, and Practice Software Testing have no pages — helpers take an `APIRequestContext` instead.
 - **Fixtures only where setup repeats.** Sauce Demo's `shop` fixture signs in as `standard_user` before inventory/checkout specs; login specs use a fixture that only opens the form. DemoQA fixtures open the target page and block ad routes on the shared context. Restful Booker's `bookings` fixture records ids the spec created and deletes them after the test. Petstore's `pets` fixture does the same, and a 404 on cleanup counts as already gone. Practice Software Testing's `productPage` fixture reads the first product page so a spec can pick a real id. That project only sends GETs.
 - **`@smoke` tags** mark a thin cross-project slice (`npm run test:smoke` / `--grep @smoke`). They are not a separate CI job.
+- **`@mobile` tags** mark the phone subset. See [Mobile emulation](#mobile-emulation).
 - **API vs UI.** Restful Booker, Petstore, and Practice Software Testing are request-only so the portfolio shows both browser automation and HTTP checks without mixing them in one project.
-- **CI.** GitHub Actions (`.github/workflows/playwright.yml`) typechecks, runs the triage unit tests, and runs `npx playwright test` on pull requests and pushes to `main`. Chromium only, two workers, retries twice on CI, uploads the HTML report when Playwright fails. After Playwright, a triage step reads the JSON report. That step is `continue-on-error`, so a missing report or a model error stays in the log.
+- **CI.** GitHub Actions (`.github/workflows/playwright.yml`) typechecks, runs the triage unit tests, and runs `npx playwright test` on pull requests and pushes to `main`. Chromium only, two workers, retries twice on CI, uploads the HTML report when Playwright fails. After Playwright, a triage step reads the JSON report. That step is `continue-on-error`, so a missing report or a model error stays in the log. The same job runs the mobile projects; they use Chromium too.
+
+## Mobile emulation
+
+`mobile-iphone-<site>` and `mobile-pixel-<site>` emulate a phone in Chromium. This is not a native app, not Appium, and not WebKit. `devices['iPhone 13']` would launch WebKit; the project sets `defaultBrowserType` and `browserName` to `chromium`, and keeps that preset's viewport, user agent, touch, and `isMobile`. `devices['Pixel 7']` already uses Chromium. CI still installs Chromium only (`npx playwright install --with-deps chromium`).
+
+Each site keeps its own `baseURL`, same as the desktop projects. Sauce Demo and The Internet each get an iPhone project and a Pixel project. `grep: /@mobile/` limits them to tests tagged `@mobile`. Desktop projects have no such filter and still run every spec in their folder.
+
+The tag is on `tests/saucedemo/login.spec.ts`, `tests/saucedemo/inventory.spec.ts`, `tests/the-internet/checkboxes.spec.ts`, and `tests/the-internet/dropdown.spec.ts`. Those pages are short forms and lists. The rest of the UI suite stays on desktop so CI does not run every spec on two extra screen sizes. The Sauce Demo standard-user login test is also `@smoke`, so `npm run test:smoke` runs that one test on desktop and on both phone projects.
+
+```bash
+npx playwright test --project=mobile-iphone-saucedemo
+npx playwright test --project=mobile-pixel-saucedemo
+npx playwright test --project=mobile-iphone-the-internet
+npx playwright test --project=mobile-pixel-the-internet
+npm run test:mobile
+```
+
+`npx playwright test` runs the desktop projects and these four in the existing CI job.
 
 ## Demo accounts
 
@@ -163,6 +182,10 @@ npx playwright test --project=petstore
 npx playwright test --project=practice-api
 npx playwright test --project=demoqa
 npx playwright test --project=uitestingplayground
+npx playwright test --project=mobile-iphone-saucedemo
+npx playwright test --project=mobile-pixel-saucedemo
+npx playwright test --project=mobile-iphone-the-internet
+npx playwright test --project=mobile-pixel-the-internet
 # same via:
 npm run test:saucedemo
 npm run test:the-internet
@@ -171,6 +194,7 @@ npm run test:petstore
 npm run test:practice-api
 npm run test:demoqa
 npm run test:uitestingplayground
+npm run test:mobile
 ```
 
 Smoke and report:
@@ -199,7 +223,7 @@ npm run test:triage
 ## Layout
 
 ```
-playwright.config.ts     one Playwright project per site
+playwright.config.ts     one Playwright project per site, plus phone projects for @mobile
 triage/                   failure triage agent, sample report, unit tests
 src/saucedemo/           page objects, catalog, signed-in fixture
 src/the-internet/        page objects and published demo credentials
@@ -228,4 +252,4 @@ Swag Labs exposes `data-test` (set as Playwright's `testIdAttribute`). Where a c
 
 ## CI
 
-[`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) typechecks, runs `npm run test:triage`, and runs `npx playwright test` on pull requests and on pushes to `main`. Chromium only, two workers. The triage unit tests use a fake model. After Playwright, `npm run triage` runs with `if: always()` and `continue-on-error`. It calls a model only when the `OPENAI_API_KEY` repository secret is set; otherwise it stays on the rules.
+[`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) typechecks, runs `npm run test:triage`, and runs `npx playwright test` on pull requests and on pushes to `main`. Chromium only, two workers. That command includes the mobile projects. They use Chromium, so the install step stays `npx playwright install --with-deps chromium`. The triage unit tests use a fake model. After Playwright, `npm run triage` runs with `if: always()` and `continue-on-error`. It calls a model only when the `OPENAI_API_KEY` repository secret is set; otherwise it stays on the rules.

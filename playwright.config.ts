@@ -1,9 +1,55 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices, type Project } from '@playwright/test';
 
 /**
  * One project per practice site so baseURL and folders stay isolated.
  * Add a project when a new suite lands; don't point this repo at private apps.
+ *
+ * Phone projects emulate a device in Chromium. They are not native apps and
+ * not WebKit. devices['iPhone 13'] sets defaultBrowserType to webkit; override
+ * it (and browserName) to chromium so CI keeps the existing Chromium install.
+ * Viewport, user agent, touch, and isMobile still come from the iPhone preset.
+ * Pixel 7 already selects Chromium. grep limits these projects to @mobile.
+ * Each site keeps its own baseURL, so the pair is registered per site.
  */
+const iphoneOnChromium = {
+  ...devices['iPhone 13'],
+  defaultBrowserType: 'chromium' as const,
+  browserName: 'chromium' as const,
+};
+
+function mobileProjects(options: {
+  site: string;
+  testDir: string;
+  baseURL: string;
+  timeout?: number;
+  navigationTimeout?: number;
+}): Project[] {
+  const use = {
+    baseURL: options.baseURL,
+    ...(options.navigationTimeout !== undefined
+      ? { navigationTimeout: options.navigationTimeout }
+      : {}),
+  };
+  const shared = {
+    testDir: options.testDir,
+    grep: /@mobile/,
+    ...(options.timeout !== undefined ? { timeout: options.timeout } : {}),
+  };
+
+  return [
+    {
+      name: `mobile-iphone-${options.site}`,
+      ...shared,
+      use: { ...iphoneOnChromium, ...use },
+    },
+    {
+      name: `mobile-pixel-${options.site}`,
+      ...shared,
+      use: { ...devices['Pixel 7'], ...use },
+    },
+  ];
+}
+
 export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 10_000 },
@@ -110,6 +156,18 @@ export default defineConfig({
         baseURL: 'http://uitestingplayground.com',
       },
     },
+    ...mobileProjects({
+      site: 'saucedemo',
+      testDir: './tests/saucedemo',
+      baseURL: 'https://www.saucedemo.com',
+    }),
+    ...mobileProjects({
+      site: 'the-internet',
+      testDir: './tests/the-internet',
+      baseURL: 'https://the-internet.herokuapp.com',
+      timeout: 60_000,
+      navigationTimeout: 45_000,
+    }),
   ],
 });
 
