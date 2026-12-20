@@ -4,6 +4,7 @@ import { CartPage } from './cart.page';
 import { CheckoutPage } from './checkout.page';
 import { InventoryPage } from './inventory.page';
 import { LoginPage } from './login.page';
+import { MenuPage } from './menu.page';
 
 type SauceFixtures = {
   loginPage: LoginPage;
@@ -12,6 +13,7 @@ type SauceFixtures = {
     inventory: InventoryPage;
     cart: CartPage;
     checkout: CheckoutPage;
+    menu: MenuPage;
   };
 };
 
@@ -34,6 +36,7 @@ export const test = base.extend<SauceFixtures>({
       inventory,
       cart: new CartPage(page),
       checkout: new CheckoutPage(page),
+      menu: new MenuPage(page),
     });
   },
 });

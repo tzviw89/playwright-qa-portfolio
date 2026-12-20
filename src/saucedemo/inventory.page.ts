@@ -1,5 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import type { SortOrder } from './catalog';
+import { MenuPage } from './menu.page';
 
 export class InventoryPage {
   readonly title: Locator;
@@ -53,8 +54,13 @@ export class InventoryPage {
     await this.cart.click();
   }
 
+  async openItem(name: string): Promise<void> {
+    await this.item(name).getByTestId('inventory-item-name').click();
+  }
+
   async logout(): Promise<void> {
-    await this.page.getByRole('button', { name: 'Open Menu' }).click();
-    await this.page.getByRole('button', { name: 'Logout' }).click();
+    const menu = new MenuPage(this.page);
+    await menu.open();
+    await menu.logout.click();
   }
 }
