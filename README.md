@@ -10,12 +10,13 @@ Nothing here targets a private or employer application. The accounts below are t
 
 ### [Sauce Demo](https://www.saucedemo.com/) (Swag Labs)
 
-Login, catalog sorting, the cart badge, and checkout. Tax is asserted, not just the thank-you message: Swag Labs charges 8% of the item subtotal, rounds that tax to the cent, and adds it back.
+Login, catalog sorting, the cart badge, the burger menu, and checkout. Tax is asserted, not just the thank-you message: Swag Labs charges 8% of the item subtotal, rounds that tax to the cent, and adds it back.
 
 | Spec | What it checks |
 | --- | --- |
 | `tests/saucedemo/login.spec.ts` | standard user, locked-out user, bad password, blank username |
 | `tests/saucedemo/inventory.spec.ts` | default A–Z order, Z–A, price low to high, cart badge, logout |
+| `tests/saucedemo/menu.spec.ts` | burger menu starts closed, open shows All Items, About, Logout, and Reset App State, close hides them, All Items from the cart or a product page, Reset App State clears the cart badge |
 | `tests/saucedemo/checkout.spec.ts` | taxed total after removing a line, required first/last/postal fields, continue after fixing validation |
 
 ### [The Internet](https://the-internet.herokuapp.com/)
@@ -126,7 +127,9 @@ Locator and synchronization exercises. The client-delay label is inserted after 
 
 Each site keeps its own `baseURL`, same as the desktop projects. Sauce Demo and The Internet each get an iPhone project and a Pixel project. `grep: /@mobile/` limits them to tests tagged `@mobile`. Desktop projects have no such filter and still run every spec in their folder.
 
-The tag is on `tests/saucedemo/login.spec.ts`, `tests/saucedemo/inventory.spec.ts`, `tests/the-internet/checkboxes.spec.ts`, and `tests/the-internet/dropdown.spec.ts`. Those pages are short forms and lists. The rest of the UI suite stays on desktop so CI does not run every spec on two extra screen sizes. The Sauce Demo standard-user login test is also `@smoke`, so `npm run test:smoke` runs that one test on desktop and on both phone projects.
+The tag is on `tests/saucedemo/login.spec.ts`, `tests/saucedemo/inventory.spec.ts`, `tests/saucedemo/menu.spec.ts`, `tests/the-internet/checkboxes.spec.ts`, and `tests/the-internet/dropdown.spec.ts`. Login, inventory, checkboxes, and dropdown are short forms and lists. The rest of the UI suite stays on desktop so CI does not run every spec on two extra screen sizes. The Sauce Demo standard-user login test is also `@smoke`, so `npm run test:smoke` runs that one test on desktop and on both phone projects.
+
+The burger menu is the Sauce Demo navigation on a small viewport. `tests/saucedemo/menu.spec.ts` is that mobile-specific case and is tagged `@mobile`. The desktop saucedemo project runs it as well, because every spec in `tests/saucedemo` runs there.
 
 ```bash
 npx playwright test --project=mobile-iphone-saucedemo
