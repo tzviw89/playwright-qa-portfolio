@@ -2,6 +2,7 @@ import { test as base, expect } from '@playwright/test';
 import { AccordianPage } from './accordian.page';
 import { blockDemoQaAds } from './ads';
 import { AutoCompletePage } from './auto-complete.page';
+import { BrokenLinksImagesPage } from './broken-links-images.page';
 import { ButtonsPage } from './buttons.page';
 import { CheckboxPage } from './checkbox.page';
 import { DatePickerPage } from './date-picker.page';
@@ -26,6 +27,7 @@ import { WebTablesPage } from './web-tables.page';
 type DemoQaFixtures = {
   accordian: AccordianPage;
   autoComplete: AutoCompletePage;
+  brokenLinksImages: BrokenLinksImagesPage;
   buttons: ButtonsPage;
   checkbox: CheckboxPage;
   datePicker: DatePickerPage;
@@ -55,7 +57,7 @@ type DemoQaFixtures = {
  * the tool tip targets, the slider, the progress bar, the auto complete fields,
  * the sortable list and grid, the selectable list and grid, the droppable boxes,
  * the resizable handles, the dragabble boxes, the menu items, the modal buttons,
- * or the links.
+ * the links, or the broken links and images.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -73,6 +75,12 @@ export const test = base.extend<DemoQaFixtures>({
     const autoComplete = new AutoCompletePage(page);
     await autoComplete.open();
     await use(autoComplete);
+  },
+
+  brokenLinksImages: async ({ page }, use) => {
+    const brokenLinksImages = new BrokenLinksImagesPage(page);
+    await brokenLinksImages.open();
+    await use(brokenLinksImages);
   },
 
   buttons: async ({ page }, use) => {
