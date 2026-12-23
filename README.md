@@ -72,7 +72,7 @@ Request-only project against the public Practice Software Testing catalog. Specs
 
 ### [DemoQA](https://demoqa.com/)
 
-Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, Accordian, Tabs, Tool Tips, Slider, Progress Bar, Auto Complete, Sortable, Selectable, Droppable, Resizable, Dragabble, Menu, Modal Dialogs, Links, Broken Links - Images, Upload and Download, and Dynamic Properties. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, the accordian headings, the tab headings, the tool tip targets, the slider, the progress bar, the auto complete fields, the sortable list and grid, the selectable list and grid, the droppable boxes, the resizable handles, the dragabble boxes, the menu items, the modal buttons, the links, the broken links and images, the download button and the upload input, or the Dynamic Properties buttons.
+Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, Accordian, Tabs, Tool Tips, Slider, Progress Bar, Auto Complete, Sortable, Selectable, Droppable, Resizable, Dragabble, Menu, Modal Dialogs, Links, Broken Links - Images, Upload and Download, Dynamic Properties, and Frames. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, the accordian headings, the tab headings, the tool tip targets, the slider, the progress bar, the auto complete fields, the sortable list and grid, the selectable list and grid, the droppable boxes, the resizable handles, the dragabble boxes, the menu items, the modal buttons, the links, the broken links and images, the download button and the upload input, the Dynamic Properties buttons, or the frames.
 
 | Spec | What it checks |
 | --- | --- |
@@ -101,6 +101,7 @@ Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Me
 | `tests/demoqa/broken-links-images.spec.ts` | the Valid image and the Broken image both fail to load; Valid Link opens the DemoQA home page; Broken Link lands on a page that shows the 500 status code |
 | `tests/demoqa/upload-download.spec.ts` | Download saves sampleFile.jpeg; choosing a file shows that filename in the uploaded path |
 | `tests/demoqa/dynamic-properties.spec.ts` | the random-id text is visible; Will enable 5 seconds starts disabled and then enables; Color Change gains the danger class and color; Visible After 5 Seconds is absent, then shown |
+| `tests/demoqa/frames.spec.ts` | the large frame is 500x350 and the smaller frame is 100x100; both iframes show "This is a sample page" |
 
 ### [UI Testing Playground](http://uitestingplayground.com/)
 
