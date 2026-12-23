@@ -22,6 +22,7 @@ import { SortablePage } from './sortable.page';
 import { TabsPage } from './tabs.page';
 import { TextBoxPage } from './text-box.page';
 import { ToolTipsPage } from './tool-tips.page';
+import { UploadDownloadPage } from './upload-download.page';
 import { WebTablesPage } from './web-tables.page';
 
 type DemoQaFixtures = {
@@ -47,6 +48,7 @@ type DemoQaFixtures = {
   tabs: TabsPage;
   textBox: TextBoxPage;
   toolTips: ToolTipsPage;
+  uploadDownload: UploadDownloadPage;
   webTables: WebTablesPage;
 };
 
@@ -57,7 +59,7 @@ type DemoQaFixtures = {
  * the tool tip targets, the slider, the progress bar, the auto complete fields,
  * the sortable list and grid, the selectable list and grid, the droppable boxes,
  * the resizable handles, the dragabble boxes, the menu items, the modal buttons,
- * the links, or the broken links and images.
+ * the links, the broken links and images, or the download button and the upload input.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -195,6 +197,12 @@ export const test = base.extend<DemoQaFixtures>({
     const toolTips = new ToolTipsPage(page);
     await toolTips.open();
     await use(toolTips);
+  },
+
+  uploadDownload: async ({ page }, use) => {
+    const uploadDownload = new UploadDownloadPage(page);
+    await uploadDownload.open();
+    await use(uploadDownload);
   },
 
   webTables: async ({ page }, use) => {
