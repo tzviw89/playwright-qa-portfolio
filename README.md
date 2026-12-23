@@ -72,7 +72,7 @@ Request-only project against the public Practice Software Testing catalog. Specs
 
 ### [DemoQA](https://demoqa.com/)
 
-Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, Accordian, Tabs, Tool Tips, Slider, Progress Bar, Auto Complete, Sortable, Selectable, Droppable, Resizable, Dragabble, Menu, Modal Dialogs, Links, Broken Links - Images, and Upload and Download. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, the accordian headings, the tab headings, the tool tip targets, the slider, the progress bar, the auto complete fields, the sortable list and grid, the selectable list and grid, the droppable boxes, the resizable handles, the dragabble boxes, the menu items, the modal buttons, the links, the broken links and images, or the download button and the upload input.
+Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, Accordian, Tabs, Tool Tips, Slider, Progress Bar, Auto Complete, Sortable, Selectable, Droppable, Resizable, Dragabble, Menu, Modal Dialogs, Links, Broken Links - Images, Upload and Download, and Dynamic Properties. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, the accordian headings, the tab headings, the tool tip targets, the slider, the progress bar, the auto complete fields, the sortable list and grid, the selectable list and grid, the droppable boxes, the resizable handles, the dragabble boxes, the menu items, the modal buttons, the links, the broken links and images, the download button and the upload input, or the Dynamic Properties buttons.
 
 | Spec | What it checks |
 | --- | --- |
@@ -100,6 +100,7 @@ Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Me
 | `tests/demoqa/links.spec.ts` | Home and the second Home link open the DemoQA home page in a new tab; Created, No Content, Moved, Bad Request, Unauthorized, Forbidden, and Not Found each show the status code and status text |
 | `tests/demoqa/broken-links-images.spec.ts` | the Valid image and the Broken image both fail to load; Valid Link opens the DemoQA home page; Broken Link lands on a page that shows the 500 status code |
 | `tests/demoqa/upload-download.spec.ts` | Download saves sampleFile.jpeg; choosing a file shows that filename in the uploaded path |
+| `tests/demoqa/dynamic-properties.spec.ts` | the random-id text is visible; Will enable 5 seconds starts disabled and then enables; Color Change gains the danger class and color; Visible After 5 Seconds is absent, then shown |
 
 ### [UI Testing Playground](http://uitestingplayground.com/)
 
@@ -247,7 +248,7 @@ tests/demoqa/
 tests/uitestingplayground/
 ```
 
-Swag Labs exposes `data-test` (set as Playwright's `testIdAttribute`). Where a control has an accessible name — Login, Sort products, Add to cart — the page object uses that instead. The Internet pages are plain HTML, so those objects use labels and roles. DemoQA often needs ids and label-for clicks because of how the form is marked up. The plain Buttons control has a generated id, so that page object uses the accessible name Click Me.
+Swag Labs exposes `data-test` (set as Playwright's `testIdAttribute`). Where a control has an accessible name — Login, Sort products, Add to cart — the page object uses that instead. The Internet pages are plain HTML, so those objects use labels and roles. DemoQA often needs ids and label-for clicks because of how the form is marked up. The plain Buttons control has a generated id, so that page object uses the accessible name Click Me. The Dynamic Properties paragraph also gets a generated id after load, so that page object matches the visible text.
 
 ## Adding a site
 
