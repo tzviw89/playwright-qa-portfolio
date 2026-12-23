@@ -72,7 +72,7 @@ Request-only project against the public Practice Software Testing catalog. Specs
 
 ### [DemoQA](https://demoqa.com/)
 
-Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, Accordian, Tabs, Tool Tips, Slider, Progress Bar, Auto Complete, Sortable, Selectable, Droppable, Resizable, Dragabble, Menu, Modal Dialogs, Links, and Broken Links - Images. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, the accordian headings, the tab headings, the tool tip targets, the slider, the progress bar, the auto complete fields, the sortable list and grid, the selectable list and grid, the droppable boxes, the resizable handles, the dragabble boxes, the menu items, the modal buttons, the links, or the broken links and images.
+Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, Accordian, Tabs, Tool Tips, Slider, Progress Bar, Auto Complete, Sortable, Selectable, Droppable, Resizable, Dragabble, Menu, Modal Dialogs, Links, Broken Links - Images, and Upload and Download. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, the accordian headings, the tab headings, the tool tip targets, the slider, the progress bar, the auto complete fields, the sortable list and grid, the selectable list and grid, the droppable boxes, the resizable handles, the dragabble boxes, the menu items, the modal buttons, the links, the broken links and images, or the download button and the upload input.
 
 | Spec | What it checks |
 | --- | --- |
@@ -99,6 +99,7 @@ Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Me
 | `tests/demoqa/modal-dialogs.spec.ts` | neither dialog is open; Small Modal shows "This is a small modal. It has very less content" and closes from Close and from the X; Large Modal shows its title and the lorem ipsum body and closes; both buttons are back and no dialog is open |
 | `tests/demoqa/links.spec.ts` | Home and the second Home link open the DemoQA home page in a new tab; Created, No Content, Moved, Bad Request, Unauthorized, Forbidden, and Not Found each show the status code and status text |
 | `tests/demoqa/broken-links-images.spec.ts` | the Valid image and the Broken image both fail to load; Valid Link opens the DemoQA home page; Broken Link lands on a page that shows the 500 status code |
+| `tests/demoqa/upload-download.spec.ts` | Download saves sampleFile.jpeg; choosing a file shows that filename in the uploaded path |
 
 ### [UI Testing Playground](http://uitestingplayground.com/)
 
