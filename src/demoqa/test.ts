@@ -9,6 +9,7 @@ import { DatePickerPage } from './date-picker.page';
 import { DragabblePage } from './dragabble.page';
 import { DroppablePage } from './droppable.page';
 import { DynamicPropertiesPage } from './dynamic-properties.page';
+import { FramesPage } from './frames.page';
 import { LinksPage } from './links.page';
 import { MenuPage } from './menu.page';
 import { ModalDialogsPage } from './modal-dialogs.page';
@@ -36,6 +37,7 @@ type DemoQaFixtures = {
   dragabble: DragabblePage;
   droppable: DroppablePage;
   dynamicProperties: DynamicPropertiesPage;
+  frames: FramesPage;
   links: LinksPage;
   menu: MenuPage;
   modalDialogs: ModalDialogsPage;
@@ -62,7 +64,7 @@ type DemoQaFixtures = {
  * the sortable list and grid, the selectable list and grid, the droppable boxes,
  * the resizable handles, the dragabble boxes, the menu items, the modal buttons,
  * the links, the broken links and images, the download button and the upload input,
- * or the dynamic properties buttons.
+ * the dynamic properties buttons, or the frames.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -122,6 +124,12 @@ export const test = base.extend<DemoQaFixtures>({
     const dynamicProperties = new DynamicPropertiesPage(page);
     await dynamicProperties.open();
     await use(dynamicProperties);
+  },
+
+  frames: async ({ page }, use) => {
+    const frames = new FramesPage(page);
+    await frames.open();
+    await use(frames);
   },
 
   links: async ({ page }, use) => {
