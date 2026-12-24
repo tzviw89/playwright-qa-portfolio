@@ -38,6 +38,7 @@ Elemental Selenium exercises. Heroku sometimes takes a while to answer, so this 
 | `tests/the-internet/status-codes.spec.ts` | clicking 200, 301, 404, and 500 lands on that status page |
 | `tests/the-internet/basic-auth.spec.ts` | published admin/admin; a request without credentials returns 401 |
 | `tests/the-internet/sortable-tables.spec.ts` | both tables: Last Name ascending and descending, Due as dollar amounts (`$50.00`, `$51.00`, `$100.00`), Email and First Name |
+| `tests/the-internet/multiple-windows.spec.ts` | Click Here opens /windows/new with New Window; the original /windows page stays; a second tab does the same, and closing the new tabs leaves the original page usable |
 
 ### [Restful Booker](https://restful-booker.herokuapp.com/) (API)
 
