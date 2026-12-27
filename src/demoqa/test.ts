@@ -1,6 +1,7 @@
 import { test as base, expect } from '@playwright/test';
 import { AccordianPage } from './accordian.page';
 import { blockDemoQaAds } from './ads';
+import { AlertsPage } from './alerts.page';
 import { AutoCompletePage } from './auto-complete.page';
 import { BrokenLinksImagesPage } from './broken-links-images.page';
 import { ButtonsPage } from './buttons.page';
@@ -29,6 +30,7 @@ import { WebTablesPage } from './web-tables.page';
 
 type DemoQaFixtures = {
   accordian: AccordianPage;
+  alerts: AlertsPage;
   autoComplete: AutoCompletePage;
   brokenLinksImages: BrokenLinksImagesPage;
   buttons: ButtonsPage;
@@ -64,7 +66,7 @@ type DemoQaFixtures = {
  * the sortable list and grid, the selectable list and grid, the droppable boxes,
  * the resizable handles, the dragabble boxes, the menu items, the modal buttons,
  * the links, the broken links and images, the download button and the upload input,
- * the dynamic properties buttons, or the frames.
+ * the dynamic properties buttons, the frames, or the alert buttons.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -76,6 +78,12 @@ export const test = base.extend<DemoQaFixtures>({
     const accordian = new AccordianPage(page);
     await accordian.open();
     await use(accordian);
+  },
+
+  alerts: async ({ page }, use) => {
+    const alerts = new AlertsPage(page);
+    await alerts.open();
+    await use(alerts);
   },
 
   autoComplete: async ({ page }, use) => {
