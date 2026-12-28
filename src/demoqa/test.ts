@@ -14,6 +14,7 @@ import { FramesPage } from './frames.page';
 import { LinksPage } from './links.page';
 import { MenuPage } from './menu.page';
 import { ModalDialogsPage } from './modal-dialogs.page';
+import { NestedFramesPage } from './nested-frames.page';
 import { PracticeFormPage } from './practice-form.page';
 import { ProgressBarPage } from './progress-bar.page';
 import { RadioButtonPage } from './radio-button.page';
@@ -43,6 +44,7 @@ type DemoQaFixtures = {
   links: LinksPage;
   menu: MenuPage;
   modalDialogs: ModalDialogsPage;
+  nestedFrames: NestedFramesPage;
   practiceForm: PracticeFormPage;
   progressBar: ProgressBarPage;
   radioButton: RadioButtonPage;
@@ -66,7 +68,7 @@ type DemoQaFixtures = {
  * the sortable list and grid, the selectable list and grid, the droppable boxes,
  * the resizable handles, the dragabble boxes, the menu items, the modal buttons,
  * the links, the broken links and images, the download button and the upload input,
- * the dynamic properties buttons, the frames, or the alert buttons.
+ * the dynamic properties buttons, the frames, the alert buttons, or the nested frames.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -156,6 +158,12 @@ export const test = base.extend<DemoQaFixtures>({
     const modalDialogs = new ModalDialogsPage(page);
     await modalDialogs.open();
     await use(modalDialogs);
+  },
+
+  nestedFrames: async ({ page }, use) => {
+    const nestedFrames = new NestedFramesPage(page);
+    await nestedFrames.open();
+    await use(nestedFrames);
   },
 
   practiceForm: async ({ page }, use) => {
