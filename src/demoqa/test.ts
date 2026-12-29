@@ -4,6 +4,7 @@ import { blockDemoQaAds } from './ads';
 import { AlertsPage } from './alerts.page';
 import { AutoCompletePage } from './auto-complete.page';
 import { BrokenLinksImagesPage } from './broken-links-images.page';
+import { BrowserWindowsPage } from './browser-windows.page';
 import { ButtonsPage } from './buttons.page';
 import { CheckboxPage } from './checkbox.page';
 import { DatePickerPage } from './date-picker.page';
@@ -34,6 +35,7 @@ type DemoQaFixtures = {
   alerts: AlertsPage;
   autoComplete: AutoCompletePage;
   brokenLinksImages: BrokenLinksImagesPage;
+  browserWindows: BrowserWindowsPage;
   buttons: ButtonsPage;
   checkbox: CheckboxPage;
   datePicker: DatePickerPage;
@@ -68,7 +70,8 @@ type DemoQaFixtures = {
  * the sortable list and grid, the selectable list and grid, the droppable boxes,
  * the resizable handles, the dragabble boxes, the menu items, the modal buttons,
  * the links, the broken links and images, the download button and the upload input,
- * the dynamic properties buttons, the frames, the alert buttons, or the nested frames.
+ * the dynamic properties buttons, the frames, the alert buttons, the nested frames,
+ * or the browser window buttons.
  */
 export const test = base.extend<DemoQaFixtures>({
   context: async ({ context }, use) => {
@@ -98,6 +101,12 @@ export const test = base.extend<DemoQaFixtures>({
     const brokenLinksImages = new BrokenLinksImagesPage(page);
     await brokenLinksImages.open();
     await use(brokenLinksImages);
+  },
+
+  browserWindows: async ({ page }, use) => {
+    const browserWindows = new BrowserWindowsPage(page);
+    await browserWindows.open();
+    await use(browserWindows);
   },
 
   buttons: async ({ page }, use) => {

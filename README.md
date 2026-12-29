@@ -74,7 +74,7 @@ Request-only project against the public Practice Software Testing catalog. Specs
 
 ### [DemoQA](https://demoqa.com/)
 
-Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, Accordian, Tabs, Tool Tips, Slider, Progress Bar, Auto Complete, Sortable, Selectable, Droppable, Resizable, Dragabble, Menu, Modal Dialogs, Links, Broken Links - Images, Upload and Download, Dynamic Properties, Frames, Alerts, and Nested Frames. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, the accordian headings, the tab headings, the tool tip targets, the slider, the progress bar, the auto complete fields, the sortable list and grid, the selectable list and grid, the droppable boxes, the resizable handles, the dragabble boxes, the menu items, the modal buttons, the links, the broken links and images, the download button and the upload input, the Dynamic Properties buttons, the frames, the alert buttons, or the nested frames.
+Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Menu, Date Picker, Accordian, Tabs, Tool Tips, Slider, Progress Bar, Auto Complete, Sortable, Selectable, Droppable, Resizable, Dragabble, Menu, Modal Dialogs, Links, Broken Links - Images, Upload and Download, Dynamic Properties, Frames, Alerts, Nested Frames, and Browser Windows. Third-party ad domains are aborted on the browser context (`src/demoqa/ads.ts`) so overlays never cover Submit, radio labels, table actions, the button row, the check box tree, the select menus, the date pickers, the accordian headings, the tab headings, the tool tip targets, the slider, the progress bar, the auto complete fields, the sortable list and grid, the selectable list and grid, the droppable boxes, the resizable handles, the dragabble boxes, the menu items, the modal buttons, the links, the broken links and images, the download button and the upload input, the Dynamic Properties buttons, the frames, the alert buttons, the nested frames, or the browser window buttons.
 
 | Spec | What it checks |
 | --- | --- |
@@ -106,6 +106,7 @@ Practice Form, Web Tables, Text Box, Radio Button, Buttons, Check Box, Select Me
 | `tests/demoqa/frames.spec.ts` | the large frame is 500x350 and the smaller frame is 100x100; both iframes show "This is a sample page" |
 | `tests/demoqa/alerts.spec.ts` | Click me shows "You clicked a button"; the delayed alert appears after about five seconds; confirm Ok shows "You selected Ok" and Cancel shows "You selected Cancel"; a prompt name shows "You entered" that name |
 | `tests/demoqa/nested-frames.spec.ts` | the parent frame is 500x350 and its body reads "Parent frame"; the nested child iframe reads "Child Iframe" |
+| `tests/demoqa/browser-windows.spec.ts` | New Tab and New Window open /sample with "This is a sample page"; New Window Message opens a popup with the share text |
 
 ### [UI Testing Playground](http://uitestingplayground.com/)
 
