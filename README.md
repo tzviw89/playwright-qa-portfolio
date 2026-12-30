@@ -39,6 +39,7 @@ Elemental Selenium exercises. Heroku sometimes takes a while to answer, so this 
 | `tests/the-internet/basic-auth.spec.ts` | published admin/admin; a request without credentials returns 401 |
 | `tests/the-internet/sortable-tables.spec.ts` | both tables: Last Name ascending and descending, Due as dollar amounts (`$50.00`, `$51.00`, `$100.00`), Email and First Name |
 | `tests/the-internet/multiple-windows.spec.ts` | Click Here opens /windows/new with New Window; the original /windows page stays; a second tab does the same, and closing the new tabs leaves the original page usable |
+| `tests/the-internet/context-menu.spec.ts` | right-clicking the hot spot opens a JS alert; a left click does not |
 
 ### [Restful Booker](https://restful-booker.herokuapp.com/) (API)
 
