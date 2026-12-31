@@ -40,6 +40,7 @@ Elemental Selenium exercises. Heroku sometimes takes a while to answer, so this 
 | `tests/the-internet/sortable-tables.spec.ts` | both tables: Last Name ascending and descending, Due as dollar amounts (`$50.00`, `$51.00`, `$100.00`), Email and First Name |
 | `tests/the-internet/multiple-windows.spec.ts` | Click Here opens /windows/new with New Window; the original /windows page stays; a second tab does the same, and closing the new tabs leaves the original page usable |
 | `tests/the-internet/context-menu.spec.ts` | right-clicking the hot spot opens a JS alert; a left click does not |
+| `tests/the-internet/horizontal-slider.spec.ts` | starts at 0; ArrowRight steps by 0.5 and the displayed value updates; End goes to 5 and Home back to 0 |
 
 ### [Restful Booker](https://restful-booker.herokuapp.com/) (API)
 
